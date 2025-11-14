@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Form</title>
+<style>
+  /* ===== Global Styles ===== */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* ===== Form Container ===== */
+  .form-container {
+    width: 100%;
+    max-width: 500px;
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 26px;
+  }
+
+  /* ===== Inputs & Select ===== */
+  input, select, textarea {
+  
+    width: 100%;
+    padding: 12px 0px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 6px rgba(37, 117, 252, 0.3);
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  /* ===== Button ===== */
+  button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  /* ===== Animation ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>New Project Form</h2>
+  <form id="projectForm">
+    <input type="text" name="projectName" placeholder="Project Name" required>
+    <input type="text" name="projectManager" placeholder="Project Manager" required>
+    <input type="date" name="startDate" required>
+    <input type="date" name="endDate" required>
+    <select name="status" required>
+      <option value="">Select Status</option>
+      <option value="Planning">Planning</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+    </select>
+    <textarea name="description" placeholder="Project Description" rows="4" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('projectForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = Object.fromEntries(new FormData(form));
+    
+    const res = await fetch("http://localhost:5000/api/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    });
+    
+    const data = await res.json();
+    alert(data.message);
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
